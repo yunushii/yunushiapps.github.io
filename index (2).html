@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yunushi</title>
+<meta name="claude:search" content="Bir mobil uygulama ve web geliştiricisinin kişisel portföy sitesi. Uygulama ve oyun projelerini vaka çalışması düzeninde, hizmetlerini, çalışma sürecini ve sık sorulan soruları gösterir. Koyu çivit mavisi ve sarı vurgulu, telefon çizimleriyle açılan profesyonel bir geliştirici tanıtım sayfası.">
+<meta name="description" content="Yunushi: Flutter, Kotlin ve Unity ile mobil uygulama, oyun ve web sitesi geliştirme.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f35d4'/%3E%3Cpath d='M9 8l7 9 7-9M16 17v8' stroke='%23ffc93c' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d20);--ink:light-dark(#10122e,#eceefe);--soft:light-dark(#5a5f85,#a6aad0);--brand:#2f35d4;--deep:#171b80;--night:#0c0f4a;--acc:#ffc93c;--panel:light-dark(#f5f6ff,#141738);--line:light-dark(#e2e4f6,#262a56)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.06;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.2vw,48px);margin-bottom:14px}
+a{color:inherit}
+.band{padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--soft);max-width:58ch;margin:0 0 48px;font-size:17.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tag{display:flex;gap:8px;flex-wrap:wrap}
+.tag span{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ttg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8245F0"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="ttb" x1="0" y1="26" x2="0" y2="72" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#D9CCFF"/></linearGradient>
+<clipPath id="ttc"><rect x="18" y="18" width="72" height="72" rx="17"/></clipPath>
+<symbol id="tti" viewBox="18 18 72 72"><g clip-path="url(#ttc)">
+<rect x="0" y="0" width="108" height="108" fill="url(#ttg)"/>
+<circle cx="22" cy="20" r="46" fill="#fff" opacity=".1"/>
+<g transform="rotate(-12 44 50)">
+<path d="M31,73.5 h26 a3,3 0 0,1 0,6 h-26 a3,3 0 0,1 0,-6 z" fill="#140A3C" opacity=".35"/>
+<path d="M29,39 a15,15 0 0,1 30,0 L59,57 a15,15 0 0,1 -30,0 z" fill="url(#ttb)"/>
+<ellipse cx="44" cy="29" rx="8.5" ry="5.6" fill="#E4DBFF"/>
+<circle cx="36.7" cy="48.5" r="3.9" fill="#2E1065"/><circle cx="51.3" cy="48.5" r="3.9" fill="#2E1065"/>
+<circle cx="37.6" cy="47.2" r="1.3" fill="#fff"/><circle cx="52.2" cy="47.2" r="1.3" fill="#fff"/>
+<circle cx="31.2" cy="56" r="2.8" fill="#F9A8D4" opacity=".8"/><circle cx="56.8" cy="56" r="2.8" fill="#F9A8D4" opacity=".8"/>
+<path d="M37,56 Q44,64.5 51,56" stroke="#2E1065" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+</g>
+<g stroke="#fff" stroke-opacity=".9" stroke-width="3.4" stroke-linecap="round"><path d="M63,60 L63,70 M68.5,60 L68.5,70 M74,60 L74,70 M79.5,60 L79.5,70"/><path d="M60,70 L82,60"/></g>
+</g></symbol></defs></svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:50;background:rgba(47,53,212,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+nav{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:1300px;margin:0 auto;flex-wrap:wrap}
+.logo{font:800 23px Outfit,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.logo svg{flex:none}
+nav .links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav .links a{text-decoration:none;padding:9px 13px;border-radius:11px;font-weight:500;font-size:15px;opacity:.88;transition:background .2s,opacity .2s}
+nav .links a:hover{background:rgba(255,255,255,.14);opacity:1}
+nav .links a.go{background:var(--acc);color:var(--deep);opacity:1;font-weight:600;margin-left:6px}
+nav .links a.go:hover{background:#ffd666}
+.lang{margin-left:6px;min-height:40px;min-width:48px;border-radius:11px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.14)}
+</style>
+<div class="bar">
+  <nav>
+    <a class="logo" href="#ust"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffc93c"/><path d="M9 8l7 9 7-9M16 17v8" stroke="#171b80" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Yunushi</a>
+    <div class="links"><a href="#projeler">Projeler</a><a href="#web">Web siteleri</a><a href="#oyunlar">Oyunlar</a><a href="#hizmetler">Hizmetler</a><a href="#sss">SSS</a><a class="go" href="#iletisim">İletişim</a><button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button></div>
+  </nav>
+</div>
+
+<style>
+.top{background:var(--brand);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 60%,#5c62ff 0,transparent 42%),radial-gradient(circle at 5% 110%,#1d218f 0,transparent 45%)}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:linear-gradient(90deg,#000 0,transparent 55%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,72px) max(5vw,16px) 0}
+.avail{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 15px;border-radius:999px;font-size:14px;margin-bottom:24px}
+.avail i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.hero h1{font-size:clamp(42px,5.8vw,68px);font-weight:800}
+.hero p{font-size:19px;opacity:.9;max-width:32em;margin:24px 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta .b1{background:var(--acc);color:var(--deep);box-shadow:0 5px 0 #d9a21a}
+.cta .b1:hover{box-shadow:0 7px 0 #d9a21a}
+.cta .b2{border:2px solid rgba(255,255,255,.4);color:#fff}
+.cta .b2:hover{background:rgba(255,255,255,.1)}
+.techs{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
+.techs small{display:block;opacity:.7;font-size:14px;margin-bottom:12px}
+.techs div{display:flex;gap:10px;flex-wrap:wrap}
+.techs span{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 13px;font-size:14.5px;font-weight:500}
+.techs svg{width:18px;height:18px;flex:none}
+.phones{position:relative;height:clamp(460px,50vw,600px);align-self:end}
+.glow{position:absolute;left:50%;top:48%;width:82%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#7b80ff,transparent 65%);opacity:.6}
+.ph{position:absolute;bottom:-50px;width:min(258px,46%);aspect-ratio:9/18.6;border-radius:38px;background:#0a0c2a;padding:10px;box-shadow:0 40px 80px rgba(4,5,40,.5),inset 0 0 0 2px #2c3070}
+.ph .sc{height:100%;border-radius:29px;overflow:hidden;position:relative}
+.ph.p1{left:3%;rotate:-7deg;z-index:2;animation:fl 7s ease-in-out infinite}
+.ph.p2{right:3%;bottom:-18px;rotate:6deg;animation:fl 7s ease-in-out -3.5s infinite}
+@keyframes fl{50%{translate:0 -12px}}
+.notch{position:absolute;top:9px;left:50%;translate:-50% 0;width:32%;height:17px;background:#0a0c2a;border-radius:0 0 12px 12px;z-index:3}
+.chip{position:absolute;z-index:4;background:#fff;color:var(--deep);font:600 13.5px Inter,sans-serif;padding:9px 14px;border-radius:14px;box-shadow:0 14px 30px rgba(5,6,50,.3);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.chip svg{width:18px;height:18px;flex:none}
+.c1{left:-1%;top:15%;animation:fl 6s ease-in-out -1s infinite}
+.c2{right:2%;bottom:16%;animation:fl 6.5s ease-in-out infinite}
+.tt{background:#f5f4ff;color:#1a1d5e;padding:36px 13px 13px;height:100%;display:flex;flex-direction:column;gap:9px;font-size:12px}
+.tt .hd{display:flex;justify-content:space-between;align-items:center;font:700 15px Outfit,sans-serif}
+.tt .flame{background:#ff8a1f;color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;display:flex;gap:4px;align-items:center}
+.tt .big{background:#5b4cf5;color:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.tt .big b{display:block;font:800 42px/1 Outfit,sans-serif}
+.tt .big .pr{height:7px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:8px;overflow:hidden}
+.tt .big .pr i{display:block;height:100%;width:62%;background:var(--acc)}
+.tt .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:8px 10px}
+.tt .row span{display:flex;gap:7px;align-items:center}
+.tt .row u{width:16px;height:16px;border-radius:5px;display:inline-block}
+.tt .days{display:flex;align-items:flex-end;gap:5px;height:58px;background:#fff;border-radius:12px;padding:8px}
+.tt .days i{flex:1;background:#d2ccff;border-radius:4px}
+.tt .days i.t{background:#5b4cf5}
+.mn{background:#0f172a;color:#e2e8f0;padding:36px 13px 13px;height:100%;display:flex;flex-direction:column;gap:9px}
+.mn .hd{font:800 21px Outfit,sans-serif;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.mn .hd i{width:26px;height:26px;border-radius:50%;background:linear-gradient(#38bdf8,#818cf8)}
+.mn .h2{height:86px;border-radius:16px;background:linear-gradient(135deg,#38bdf8,#818cf8);position:relative;overflow:hidden}
+.mn .h2::after{content:"";position:absolute;right:-20px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.22)}
+.mn .card{background:#1e293b;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center}
+.mn .av{width:32px;height:32px;border-radius:10px;flex:none}
+.mn .ln{height:6px;border-radius:5px;background:#334155;margin:4px 0}
+.mn .tab{margin-top:auto;display:flex;justify-content:space-around;background:#1e293b;border-radius:14px;padding:10px}
+.mn .tab i{width:18px;height:18px;border-radius:6px;background:#475569}
+.mn .tab i.on{background:#38bdf8}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.phones{height:430px}.ph{width:min(205px,44%)}}
+</style>
+<header class="top" id="ust">
+  <div class="hero">
+    <div style="padding-bottom:clamp(56px,7vw,96px)">
+      <div class="avail"><i></i>Yeni projelere açığım</div>
+      <h1>Mobil uygulama ve web geliştiricisi</h1>
+      <p>Flutter ve Kotlin ile Android ve iOS uygulamaları, Unity ile mobil oyunlar, işletmeler için hızlı ve mobil uyumlu web siteleri geliştiriyorum. Fikrinizi çalışan, kullanıma hazır bir ürüne çeviriyorum.</p>
+      <div class="cta"><a class="btn b1" href="#iletisim">Proje teklifi al</a><a class="btn b2" href="#projeler">Projeleri incele</a></div>
+      <div class="techs">
+        <small>Kullandığım teknolojiler</small>
+        <div>
+          <span><svg viewBox="0 0 24 24"><path d="M14 2 4 12l3 3L20 2z" fill="#7dd3fc"/><path d="M14 11l-7 7 7 4h6l-7-7 7-4z" fill="#38bdf8"/></svg>Flutter</span>
+          <span><svg viewBox="0 0 24 24"><path d="M3 3h18L12 12l9 9H3z" fill="#c4b5fd"/></svg>Kotlin</span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="#fff"/><path d="M12 6.5 7 9.3v5.4l5 2.8 5-2.8V9.3z" fill="#2f35d4"/></svg>Unity</span>
+          <span><svg viewBox="0 0 24 24"><path d="M4 2h16l-1.5 17L12 22l-6.5-3z" fill="#fb923c"/><path d="M8 7h8l-.4 4H9l.3 3 2.7 1 2.7-1 .2-1.5" stroke="#fff" stroke-width="1.6" fill="none"/></svg>HTML · CSS · JS</span>
+                  </div>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="chip c1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#22c55e"/><path d="m7 12.5 3.2 3L17 8.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Android ve iOS</div>
+      <div class="chip c2"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="#222"/><path d="M12 6.5 7 9.3v5.4l5 2.8 5-2.8V9.3z" fill="#fff"/></svg>Unity oyunları</div>
+      <div class="ph p2"><div class="notch"></div><div class="sc mn">
+        <div class="hd">Minoa<i></i></div>
+        <div class="h2"></div>
+        <div class="card"><div class="av" style="background:#38bdf8"></div><div style="flex:1"><div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div></div></div>
+        <div class="card"><div class="av" style="background:#a78bfa"></div><div style="flex:1"><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div></div>
+        <div class="card"><div class="av" style="background:#f472b6"></div><div style="flex:1"><div class="ln" style="width:60%"></div><div class="ln" style="width:50%"></div></div></div>
+        <div class="tab"><i class="on"></i><i></i><i></i><i></i></div>
+      </div></div>
+      <div class="ph p1"><div class="notch"></div><div class="sc tt">
+        <div class="hd">ThumbTally <span class="flame"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M5 0C6 3 9 4 9 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3C5 5 3 3 5 0z" fill="#fff"/></svg>5 gün</span></div>
+        <div class="big">
+          <svg width="50" height="50" style="flex:none;border-radius:13px;box-shadow:0 4px 10px rgba(0,0,0,.2)"><use href="#tti"/></svg>
+          <div style="flex:1">Bugün<b>37</b>Reels<div class="pr"><i></i></div></div>
+        </div>
+        <div class="row"><span><u style="background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)"></u>Instagram</span><b>24</b></div>
+        <div class="row"><span><u style="background:#111"></u>TikTok</span><b>13</b></div>
+        <div class="days"><i style="height:60%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:55%"></i><i class="t" style="height:45%"></i></div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(56px,7vw,96px)}
+.case:last-child{margin-bottom:0}
+.case.rev .vis{order:2}
+.vis{border-radius:32px;height:clamp(360px,38vw,460px);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.vis .dev{width:min(230px,58%);aspect-ratio:9/16;border-radius:32px 32px 0 0;background:#0a0c2a;padding:10px 10px 0;translate:0 14px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.vis .dev>div{height:100%;border-radius:24px 24px 0 0;overflow:hidden}
+.vis .float{position:absolute;background:#fff;color:#1a1d5e;border-radius:18px;padding:12px 16px;box-shadow:0 16px 36px rgba(0,0,0,.22);font-size:13px}
+.vis .float b{display:block;font:800 26px/1.05 Outfit,sans-serif}
+.info{display:flex;flex-direction:column;gap:18px}
+.st{align-self:flex-start;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:10px;display:flex;gap:8px;align-items:center}
+.st i{width:8px;height:8px;border-radius:50%}
+.st.y{background:#fff1c7;color:#6b4a00}.st.y i{background:#f59e0b}
+.st.b{background:#dfe3ff;color:#1b1f8f}.st.b i{background:#2f35d4}
+.info h3{font-size:clamp(28px,3.2vw,38px)}
+.info>p{margin:0;color:var(--soft);font-size:17px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.feat b{display:block;font:600 16px Outfit,sans-serif;margin-bottom:2px}
+.feat span{font-size:14.5px;color:var(--soft);line-height:1.45;display:block}
+@media(max-width:860px){.case{grid-template-columns:1fr}.case.rev .vis{order:0}}
+@media(max-width:480px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projeler"><div class="wrap">
+  <h2>Uygulamalar</h2>
+  <p class="lead">Fikirden mağazaya kadar baştan sona kendim geliştirdiğim projeler.</p>
+
+  <article class="case">
+    <div class="vis" style="background:linear-gradient(160deg,#6d5ef7,#3f2fd0)" aria-hidden="true">
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.15) 1.2px,transparent 1.2px);background-size:22px 22px"></div>
+      <div class="float" style="left:7%;top:12%"><b>37</b>bugün kaydırılan</div>
+      <div class="float" style="right:7%;top:30%;display:flex;gap:8px;align-items:center"><svg width="16" height="19" viewBox="0 0 10 12"><path d="M5 0C6 3 9 4 9 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3C5 5 3 3 5 0z" fill="#ff8a1f"/></svg><span><b style="font-size:20px">5 gün</b>seri</span></div>
+      <svg style="position:absolute;left:8%;bottom:34px;border-radius:24px;box-shadow:0 18px 36px rgba(10,5,60,.35)" width="96" height="96"><use href="#tti"/></svg>
+      <div class="dev"><div style="background:#f5f4ff;padding:30px 12px 12px;display:flex;flex-direction:column;gap:8px">
+        <div style="height:70px;border-radius:14px;background:#5b4cf5"></div>
+        <div style="height:30px;border-radius:10px;background:#fff"></div>
+        <div style="height:30px;border-radius:10px;background:#fff"></div>
+        <div style="height:60px;border-radius:10px;background:#fff;display:flex;align-items:flex-end;gap:4px;padding:6px"><i style="flex:1;height:60%;background:#d2ccff;border-radius:3px"></i><i style="flex:1;height:85%;background:#d2ccff;border-radius:3px"></i><i style="flex:1;height:45%;background:#d2ccff;border-radius:3px"></i><i style="flex:1;height:70%;background:#d2ccff;border-radius:3px"></i><i style="flex:1;height:50%;background:#5b4cf5;border-radius:3px"></i></div>
+      </div></div>
+    </div>
+    <div class="info">
+      <span class="st y"><i></i>Google Play kapalı test aşamasında</span>
+      <h3 style="display:flex;align-items:center;gap:14px"><svg width="52" height="52" style="flex:none;border-radius:14px" aria-hidden="true"><use href="#tti"/></svg>ThumbTally: Scroll Counter</h3>
+      <p>Instagram ve TikTok'ta kaç Reels kaydırdığınızı ekranın üstünde canlı gösteren Android uygulaması. Amaç, kullanıcıyı suçlamadan ekran alışkanlığını fark ettirmek.</p>
+      <div class="feat">
+        <div><b>Canlı sayaç</b><span>Sadece Reels ekranında görünür, sohbette gizlenir</span></div>
+        <div><b>Günlük limit</b><span>Limit aşılınca uyarı ve titreşim</span></div>
+        <div><b>Seri sistemi</b><span>Duolingo tarzı seri ve takvim</span></div>
+        <div><b>İstatistik ve widget</b><span>Gün, hafta, ay grafikleri ve ana ekran widget'ı</span></div>
+      </div>
+      <div class="tag"><span>Kotlin</span><span>Android</span><span>Erişilebilirlik servisi</span><span>Widget</span></div>
+    </div>
+  </article>
+
+  <article class="case rev">
+    <div class="vis" style="background:linear-gradient(160deg,#0f172a,#1e3a5f)" aria-hidden="true">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(56,189,248,.45),transparent 40%),radial-gradient(circle at 85% 20%,rgba(129,140,248,.45),transparent 40%)"></div>
+      <div class="float" style="left:7%;top:12%;display:flex;gap:8px"><span style="background:#eef2ff;border-radius:8px;padding:4px 9px;font-weight:600">iOS</span><span style="background:#eef2ff;border-radius:8px;padding:4px 9px;font-weight:600">Android</span></div>
+      <div class="float" style="right:7%;top:32%"><b style="font-size:20px">Tek kod</b>iki platform</div>
+      <div class="dev"><div style="background:#0f172a;padding:30px 12px 12px;display:flex;flex-direction:column;gap:8px">
+        <div style="height:70px;border-radius:14px;background:linear-gradient(135deg,#38bdf8,#818cf8)"></div>
+        <div style="height:36px;border-radius:10px;background:#1e293b"></div>
+        <div style="height:36px;border-radius:10px;background:#1e293b"></div>
+        <div style="height:36px;border-radius:10px;background:#1e293b"></div>
+      </div></div>
+    </div>
+    <div class="info">
+      <span class="st b"><i></i>Geliştiriliyor</span>
+      <h3>Minoa mobil</h3>
+      <p>Minoa web uygulamasının mobil sürümü. Tek kod tabanıyla Android ve iOS için geliştiriliyor; Google Play ve App Store'da yayınlanması hedefleniyor.</p>
+      <div class="feat">
+        <div><b>Flutter</b><span>Android ve iOS için tek uygulama</span></div>
+        <div><b>Mağaza uyumu</b><span>Uygulama içinden hesap silme</span></div>
+      </div>
+      <div class="tag"><span>Flutter</span><span>Dart</span><span>iOS</span><span>Android</span></div>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.webs{background:var(--panel);border-block:1px solid var(--line)}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.w{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.w:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(23,27,128,.13)}
+.br{margin:16px 16px 0;border-radius:14px 14px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.br .tb{display:flex;gap:6px;align-items:center;background:light-dark(#eceefa,#1d2047);padding:9px 12px}
+.br .tb i{width:9px;height:9px;border-radius:50%;background:#c5c8e3}
+.br .tb u{margin-left:8px;flex:1;height:16px;border-radius:8px;background:light-dark(#fff,#272b58);text-decoration:none}
+.br .pv{height:170px;position:relative;overflow:hidden}
+.w .tx{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.w h3{font-size:23px}
+.w p{margin:0;color:var(--soft);font-size:15.5px}
+.w .kd{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 11px;border-radius:9px;background:light-dark(#efe9ff,#2a2366);color:light-dark(#4a2fbf,#cfc4ff)}
+.w a.live{margin-top:auto;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+.w a.live:hover{background:var(--deep)}
+@media(max-width:960px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wg{grid-template-columns:1fr}}
+</style>
+<section class="band webs" id="web"><div class="wrap">
+  <h2>Web siteleri</h2>
+  <p class="lead">Farklı sektörler için hazırladığım konsept siteler. Hepsi mobil uyumlu ve canlı olarak denenebilir.</p>
+  <div class="wg">
+    <article class="w">
+      <div class="br"><div class="tb"><i></i><i></i><i></i><u></u></div>
+        <div class="pv" style="background:#2a1810" aria-hidden="true">
+          <div style="position:absolute;left:16px;top:22px;width:46%"><div style="height:12px;width:90%;border-radius:4px;background:#f6ecdf"></div><div style="height:12px;width:70%;border-radius:4px;background:#ff7a2f;margin-top:7px"></div><div style="height:6px;width:85%;border-radius:3px;background:#6e5546;margin-top:14px"></div><div style="height:6px;width:65%;border-radius:3px;background:#6e5546;margin-top:5px"></div><div style="height:20px;width:58%;border-radius:10px;background:#ff7a2f;margin-top:14px"></div></div>
+          <svg style="position:absolute;right:8px;bottom:6px" width="130" height="130" viewBox="0 0 400 360"><circle cx="200" cy="190" r="160" fill="#3a2318"/><path d="M285 165h18a38 38 0 0 1 0 76h-26" stroke="#ff7a2f" stroke-width="18" fill="none"/><path d="M95 130h210v90a75 75 0 0 1-75 75h-60a75 75 0 0 1-75-75z" fill="#ff7a2f"/><ellipse cx="200" cy="130" rx="105" ry="20" fill="#5a3322"/><ellipse cx="200" cy="130" rx="92" ry="15" fill="#c98a5a"/><ellipse cx="200" cy="290" rx="140" ry="22" fill="#f6ecdf"/></svg>
+        </div></div>
+      <div class="tx">
+        <span class="kd">Konsept tasarım · Kafe</span>
+        <h3>Köşe Kahve</h3>
+        <p>Sekmeli menü, bugünü vurgulayan çalışma saatleri ve masa rezervasyon formu olan bir mahalle kafesi sitesi.</p>
+        <a class="live" href="kafe/">Canlı gör</a>
+      </div>
+    </article>
+    <article class="w">
+      <div class="br"><div class="tb"><i></i><i></i><i></i><u></u></div>
+        <div class="pv" style="background:#0e0e0f" aria-hidden="true">
+          <div style="position:absolute;left:16px;top:22px;width:50%"><div style="font:24px/1 Anton,Impact,sans-serif;color:#f3efe6">KLASİK TIRAŞ</div><div style="font:24px/1 Anton,Impact,sans-serif;color:#e63946;margin-top:2px">MODERN KESİM</div><div style="height:20px;width:58%;border-radius:4px;background:#e63946;margin-top:16px"></div></div>
+          <svg style="position:absolute;right:22px;top:16px" width="34" height="140" viewBox="0 0 34 140"><rect x="0" y="0" width="34" height="12" rx="5" fill="#cfc8b8"/><rect x="4" y="12" width="26" height="116" rx="13" fill="#f3efe6"/><path d="M4 22l26-14v12L4 34zM4 62l26-14v12L4 74zM4 102l26-14v12L4 114z" fill="#e63946"/><path d="M4 42l26-14v7L4 49zM4 82l26-14v7L4 89z" fill="#2563eb"/><rect x="0" y="128" width="34" height="12" rx="5" fill="#cfc8b8"/></svg>
+          <div style="position:absolute;left:16px;bottom:14px;display:flex;gap:6px"><i style="width:34px;height:20px;border-radius:4px;background:#18181a;border:1px solid #2a2a2d"></i><i style="width:34px;height:20px;border-radius:4px;background:#e63946"></i><i style="width:34px;height:20px;border-radius:4px;background:#18181a;border:1px solid #2a2a2d"></i></div>
+        </div></div>
+      <div class="tx">
+        <span class="kd">Konsept tasarım · Berber</span>
+        <h3>Usta Makas</h3>
+        <p>Hizmet, gün ve saat seçilerek alınan online randevu sistemi olan bir erkek kuaförü sitesi. Dolu saatler otomatik kapanır.</p>
+        <a class="live" href="berber/">Canlı gör</a>
+      </div>
+    </article>
+    <article class="w">
+      <div class="br"><div class="tb"><i></i><i></i><i></i><u></u></div>
+        <div class="pv" style="background:#e6f6f3" aria-hidden="true">
+          <div style="position:absolute;left:16px;top:22px;width:50%"><div style="height:12px;width:95%;border-radius:4px;background:#0b3b3a"></div><div style="height:12px;width:70%;border-radius:4px;background:#0b3b3a;margin-top:7px"></div><div style="height:6px;width:85%;border-radius:3px;background:#9fbfbc;margin-top:14px"></div><div style="height:6px;width:60%;border-radius:3px;background:#9fbfbc;margin-top:5px"></div><div style="height:20px;width:60%;border-radius:10px;background:#0f9f8f;margin-top:14px"></div></div>
+          <svg style="position:absolute;right:8px;bottom:4px" width="130" height="130" viewBox="0 0 400 380"><circle cx="200" cy="190" r="170" fill="#bfe9e2"/><path d="M200 92c-22-22-96-26-104 34-6 44 18 70 28 104 10 36 10 106 40 106 26 0 20-76 36-76s10 76 36 76c30 0 30-70 40-106 10-34 34-60 28-104-8-60-82-56-104-34z" fill="#fff" stroke="#0b3b3a" stroke-width="8"/><ellipse cx="170" cy="186" rx="10" ry="13" fill="#0b3b3a"/><ellipse cx="232" cy="186" rx="10" ry="13" fill="#0b3b3a"/><path d="M180 214q21 20 42 0" stroke="#0b3b3a" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+        </div></div>
+      <div class="tx">
+        <span class="kd">Konsept tasarım · Sağlık</span>
+        <h3>Gülüş Diş Kliniği</h3>
+        <p>Tedaviler, ilk ziyaret adımları, randevu talep formu ve sık sorulan sorular içeren, güven veren bir klinik sitesi.</p>
+        <a class="live" href="klinik/">Canlı gör</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.games{background:var(--night);color:#fff}
+.games .lead{color:#c3c6f2}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.g{border-radius:28px;overflow:hidden;background:#151a6a;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);transition:transform .25s}
+.g:hover{transform:translateY(-4px)}
+.g .art{height:230px;position:relative;overflow:hidden}
+.g .tx{padding:26px 28px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.g h3{font-size:28px}
+.g p{margin:0;color:#c3c6f2}
+.g .tag{margin-top:auto;padding-top:6px}
+.g .tag span{background:rgba(255,255,255,.1);border-color:transparent}
+.bb{background:linear-gradient(#7dd3fc,#c4b5fd 60%,#fbcfe8)}
+.bl{position:absolute;width:52px;height:62px;animation:fl 4.5s ease-in-out infinite}
+.bl b{display:block;width:100%;height:100%;border-radius:50% 50% 47% 47%;box-shadow:inset -9px -9px 0 rgba(0,0,0,.13),inset 9px 9px 0 rgba(255,255,255,.35)}
+.bl::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:40px;background:rgba(0,0,0,.25)}
+.ttl{position:absolute;left:50%;top:50%;translate:-50% -50%;font:800 clamp(28px,4vw,38px) Outfit,sans-serif;color:#fff;text-shadow:0 4px 0 #7c3aed,0 8px 18px rgba(80,20,160,.4);white-space:nowrap}
+.kb{background:linear-gradient(#060814,#161b38 70%,#232a4a)}
+@media(max-width:780px){.gg{grid-template-columns:1fr}}
+</style>
+<section class="band games" id="oyunlar"><div class="wrap">
+  <h2>Oyunlar</h2>
+  <p class="lead">Unity ile geliştirdiğim mobil oyunlar: oyun mekaniğinden bölüm tasarımına ve oyun ekonomisine kadar.</p>
+  <div class="gg">
+    <article class="g">
+      <div class="art bb" aria-hidden="true">
+        <div class="bl" style="left:6%;top:18px"><b style="background:#ef4444"></b></div>
+        <div class="bl" style="left:22%;top:100px;animation-delay:-1s"><b style="background:#3b82f6"></b></div>
+        <div class="bl" style="left:70%;top:14px;animation-delay:-2s"><b style="background:#22c55e"></b></div>
+        <div class="bl" style="left:84%;top:104px;animation-delay:-.5s"><b style="background:#eab308"></b></div>
+        <div class="bl" style="left:44%;top:134px;animation-delay:-1.5s"><b style="background:#a855f7"></b></div>
+        <div class="ttl">BALLOON BLAST</div>
+      </div>
+      <div class="tx">
+        <h3>Balloon Blast</h3>
+        <p>Aynı renkteki balonları parmakla birleştirip patlattığınız bulmaca oyunu. 50 bölümlük harita, her 10 bölümde süreli boss bölümü.</p>
+        <p>Yıldız ve hamle sistemi, bomba ve yardımcı eşyalar, altın ekonomisi, günlük ödül ve skor tablosu.</p>
+        <div class="tag"><span>Unity 6</span><span>C#</span><span>Android</span></div>
+      </div>
+    </article>
+    <article class="g">
+      <div class="art kb" aria-hidden="true">
+        <svg viewBox="0 0 400 230" width="100%" height="100%" preserveAspectRatio="xMidYMax slice">
+          <circle cx="318" cy="56" r="34" fill="#e8e4c9" opacity=".12"/><circle cx="318" cy="56" r="22" fill="#e8e4c9" opacity=".9"/>
+          <path d="M0 168 L20 128 L40 168 L55 118 L75 168 L95 133 L115 168Z" fill="#0d1124"/>
+          <path d="M290 173 L310 123 L330 173 L345 128 L365 173 L385 118 L400 168 V173Z" fill="#0d1124"/>
+          <path d="M0 193 Q100 163 200 180 T400 173 V230 H0Z" fill="#0b0e1f"/>
+          <path d="M70 190 V146 L104 122 L138 146 V190Z" fill="#05070f"/><rect x="94" y="156" width="16" height="18" fill="#e0a43c" opacity=".75"/>
+          <path d="M245 188 V138 L282 112 L318 138 V188Z" fill="#05070f"/>
+          <rect x="196" y="128" width="7" height="62" rx="3" fill="#000"/><ellipse cx="199.5" cy="120" rx="7" ry="9" fill="#000"/>
+          <path d="M196 138 Q180 158 176 184 M203 138 Q219 158 223 184" stroke="#000" stroke-width="3" fill="none"/>
+          <circle cx="197" cy="119" r="1.3" fill="#ff4d4d"/><circle cx="202" cy="119" r="1.3" fill="#ff4d4d"/>
+          <rect x="0" y="178" width="400" height="52" fill="#9aa3c7" opacity=".08"/>
+        </svg>
+      </div>
+      <div class="tx">
+        <h3>Karabasan</h3>
+        <p>Issız bir Anadolu köyünde geçen, birinci şahıs psikolojik korku oyunu. Silah yok: saklan, kaç, bulmacaları çöz.</p>
+        <p>Saklanma ve kovalamaca mekanikleri, düşman yapay zekâsı, atmosfer odaklı ses tasarımı. Geliştirme aşamasında.</p>
+        <div class="tag"><span>Unity 6 URP</span><span>3D</span><span>Android</span></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.s{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.s:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 18px 40px rgba(23,27,128,.1)}
+.s .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+.s h3{font-size:21px;margin-bottom:8px}
+.s p{margin:0;color:var(--soft);font-size:15.5px}
+.flow{margin-top:64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.flow::before{content:"";position:absolute;left:12%;right:12%;top:21px;height:3px;background:linear-gradient(90deg,var(--brand),var(--acc));border-radius:3px}
+.flow div{text-align:center;position:relative}
+.flow i{display:block;width:45px;height:45px;margin:0 auto 16px;border-radius:50%;background:var(--bg);border:4px solid var(--brand)}
+.flow div:last-child i{border-color:var(--acc);background:var(--acc)}
+.flow b{display:block;font:700 19px Outfit,sans-serif;margin-bottom:4px}
+.flow span{font-size:15px;color:var(--soft)}
+@media(max-width:960px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.flow::before{display:none}}
+@media(max-width:520px){.sv,.flow{grid-template-columns:1fr}}
+</style>
+<section class="band" id="hizmetler"><div class="wrap">
+  <h2>Hizmetler</h2>
+  <p class="lead">Küçük bir işletme sitesinden tam bir mobil uygulamaya kadar.</p>
+  <div class="sv">
+    <div class="s"><div class="ic" style="background:#e4e2ff"><svg width="24" height="26" viewBox="0 0 24 26" fill="none" stroke="#4535d8" stroke-width="2.2"><rect x="5" y="1.5" width="14" height="23" rx="3.5"/><path d="M10 20.5h4"/></svg></div><h3>Mobil uygulama</h3><p>Flutter ile Android ve iOS, Kotlin ile Android uygulamaları. Teslimde derlenmiş APK/AAB ve kaynak kod.</p></div>
+    <div class="s"><div class="ic" style="background:#dff3ff"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="#0284c7" stroke-width="2.2"><rect x="1.5" y="2" width="23" height="17" rx="3"/><path d="M1.5 7h23M9 23h8"/></svg></div><h3>Web sitesi</h3><p>Kafe, kuaför, klinik, ajans gibi işletmeler için modern, hızlı ve mobil uyumlu tanıtım siteleri.</p></div>
+    <div class="s"><div class="ic" style="background:#ffe9f1"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="#db2777" stroke-width="2.2"><path d="M7 2h14a6 6 0 0 1 6 6v3a6 6 0 0 1-10 4.5h-6A6 6 0 0 1 1 11V8a6 6 0 0 1 6-6z"/><path d="M8 7v5M5.5 9.5h5"/><circle cx="19" cy="8.5" r="1" fill="#db2777"/><circle cx="21.5" cy="11" r="1" fill="#db2777"/></svg></div><h3>Mobil oyun</h3><p>Unity ile 2D ve 3D mobil oyunlar: bölüm sistemi, animasyon, ses ve oyun ekonomisi.</p></div>
+    <div class="s"><div class="ic" style="background:#fff3cf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2"><path d="M14.5 6.5a4.5 4.5 0 0 0 5.8 5.8L13 19.6a2.5 2.5 0 0 1-3.5-3.5z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/><circle cx="5" cy="19" r="2"/></svg></div><h3>Bakım ve güncelleme</h3><p>Var olan uygulama veya sitede hata düzeltme, tasarım değişikliği, APK çıkarma.</p></div>
+  </div>
+  <div class="flow">
+    <div><i></i><b>Tanışma</b><span>İhtiyacınızı dinliyorum, örnek varsa inceliyorum.</span></div>
+    <div><i></i><b>Yazılı teklif</b><span>Kapsam, fiyat ve süre baştan netleşiyor.</span></div>
+    <div><i></i><b>Aşamalı geliştirme</b><span>Ara sürümleri görüp yorum yapıyorsunuz.</span></div>
+    <div><i></i><b>Teslim</b><span>Tüm dosyalar ve kaynak kod sizin.</span></div>
+  </div>
+</div></section>
+
+<style>
+.faq{background:var(--panel);border-block:1px solid var(--line)}
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+details{background:var(--bg);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;transition:border-color .2s}
+details[open]{border-color:var(--brand)}
+summary{cursor:pointer;list-style:none;padding:20px 56px 20px 22px;font:600 17.5px Outfit,sans-serif;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);translate:0 -70%;rotate:45deg;transition:rotate .2s}
+details[open] summary::after{rotate:225deg;translate:0 -20%}
+details p{margin:0;padding:0 22px 20px;color:var(--soft)}
+@media(max-width:860px){.fq{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="sss"><div class="wrap fq">
+  <div><h2>Sık sorulan sorular</h2><p class="lead" style="margin:0">Aklınıza takılan başka bir şey varsa e-posta ile sorabilirsiniz.</p></div>
+  <div>
+    <details open><summary>Fiyat nasıl belirleniyor?</summary><p>İşin kapsamına göre. Ne istediğinizi konuştuktan sonra size kalem kalem yazılı bir teklif veriyorum; sonradan sürpriz ücret çıkmıyor.</p></details>
+    <details><summary>Bir proje ne kadar sürer?</summary><p>Basit bir tanıtım sitesi genelde birkaç gün sürer. Mobil uygulama ve oyunlarda süre özelliklere bağlı; teklifle birlikte net bir takvim veriyorum.</p></details>
+    <details><summary>Ödeme nasıl yapılıyor?</summary><p>Ödeme aşamalara bölünüyor: bir kısmı işe başlarken, kalanı teslimde. Böylece iki taraf da güvende oluyor.</p></details>
+    <details><summary>Kaynak kod ve dosyalar bana mı verilecek?</summary><p>Evet. Ödeme tamamlandığında projenin tüm dosyaları ve kaynak kodu size teslim ediliyor.</p></details>
+  </div>
+</div></section>
+
+<style>
+.ct{background:var(--brand);color:#fff;text-align:center;position:relative;overflow:hidden;isolation:isolate}
+.ct::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,#5c62ff,transparent 40%),radial-gradient(circle at 90% 90%,#1d218f,transparent 45%)}
+.ct h2{font-size:clamp(36px,5.2vw,60px)}
+.ct p{opacity:.9;max-width:38em;margin:0 auto 36px;font-size:18.5px}
+.mail{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:#fff;color:var(--deep);border-radius:22px;padding:10px 10px 10px 24px;box-shadow:0 20px 44px rgba(5,6,50,.35)}
+.mail a{font:700 clamp(17px,2.4vw,23px) Outfit,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.mail button{font:600 15px Inter,sans-serif;border:0;border-radius:14px;min-height:48px;padding:0 20px;background:var(--acc);color:var(--deep);cursor:pointer;box-shadow:0 4px 0 #d9a21a}
+footer{background:var(--night);color:#c3c6f2;padding:40px max(5vw,16px) 28px}
+.ft{max-width:1200px;margin:0 auto;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ft .logo{color:#fff}
+.ft nav{padding:0;margin:0;gap:4px}
+.ft nav a{text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px}
+.ft nav a:hover{background:rgba(255,255,255,.08)}
+.cp{max-width:1200px;margin:24px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band ct" id="iletisim"><div class="wrap">
+  <h2>Projeniz mi var?</h2>
+  <p>Web sitesi, mobil uygulama ya da oyun fikrinizi anlatın; size net bir fiyat ve süre ile dönüş yapayım.</p>
+  <div class="mail"><a href="mailto:yunushi.apps@gmail.com">yunushi.apps@gmail.com</a><button id="kopyala" type="button">Kopyala</button></div>
+</div></section>
+<footer>
+  <div class="ft">
+    <a class="logo" href="#ust"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffc93c"/><path d="M9 8l7 9 7-9M16 17v8" stroke="#171b80" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Yunushi</a>
+    <nav><a href="#projeler">Projeler</a><a href="#web">Web siteleri</a><a href="#oyunlar">Oyunlar</a><a href="#hizmetler">Hizmetler</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a></nav>
+  </div>
+  <div class="cp"><span>© 2026 Yunushi</span><span>Mobil uygulama, oyun ve web geliştirme</span></div>
+</footer>
+
+<script>
+{
+  const EN={"Projeler": "Projects", "Web siteleri": "Websites", "Oyunlar": "Games", "Hizmetler": "Services", "SSS": "FAQ", "İletişim": "Contact", "Yeni projelere açığım": "Open to new projects", "Mobil uygulama ve web geliştiricisi": "Mobile app and web developer", "Flutter ve Kotlin ile Android ve iOS uygulamaları, Unity ile mobil oyunlar, işletmeler için hızlı ve mobil uyumlu web siteleri geliştiriyorum. Fikrinizi çalışan, kullanıma hazır bir ürüne çeviriyorum.": "I build Android and iOS apps with Flutter and Kotlin, mobile games with Unity, and fast, mobile-friendly websites for businesses. I turn your idea into a working, ready-to-use product.", "Proje teklifi al": "Get a quote", "Projeleri incele": "See my work", "Kullandığım teknolojiler": "Technologies I use", "Android ve iOS": "Android and iOS", "Unity oyunları": "Unity games", "5 gün": "5 days", "Bugün": "Today", "Uygulamalar": "Apps", "Fikirden mağazaya kadar baştan sona kendim geliştirdiğim projeler.": "Projects I built end to end, from idea to store.", "bugün kaydırılan": "scrolled today", "seri": "streak", "Google Play kapalı test aşamasında": "In Google Play closed testing", "Instagram ve TikTok'ta kaç Reels kaydırdığınızı ekranın üstünde canlı gösteren Android uygulaması. Amaç, kullanıcıyı suçlamadan ekran alışkanlığını fark ettirmek.": "An Android app that shows, live at the top of the screen, how many Reels you scroll on Instagram and TikTok. The goal is to make screen habits visible without guilt.", "Canlı sayaç": "Live counter", "Sadece Reels ekranında görünür, sohbette gizlenir": "Shows only on Reels, hides in chats", "Günlük limit": "Daily limit", "Limit aşılınca uyarı ve titreşim": "Alert and vibration when over the limit", "Seri sistemi": "Streaks", "Duolingo tarzı seri ve takvim": "Duolingo-style streak and calendar", "İstatistik ve widget": "Stats and widget", "Gün, hafta, ay grafikleri ve ana ekran widget'ı": "Daily, weekly and monthly charts plus a home screen widget", "Erişilebilirlik servisi": "Accessibility service", "Tek kod": "One codebase", "iki platform": "two platforms", "Geliştiriliyor": "In development", "Minoa mobil": "Minoa mobile", "Minoa web uygulamasının mobil sürümü. Tek kod tabanıyla Android ve iOS için geliştiriliyor; Google Play ve App Store'da yayınlanması hedefleniyor.": "The mobile version of the Minoa web app. Built for Android and iOS from a single codebase, targeting Google Play and the App Store.", "Android ve iOS için tek uygulama": "One app for Android and iOS", "Mağaza uyumu": "Store compliance", "Uygulama içinden hesap silme": "In-app account deletion", "Farklı sektörler için hazırladığım konsept siteler. Hepsi mobil uyumlu ve canlı olarak denenebilir.": "Concept sites I designed for different industries. All are mobile-friendly and can be tried live.", "Konsept tasarım · Kafe": "Concept design · Café", "Konsept tasarım · Berber": "Concept design · Barber", "Konsept tasarım · Sağlık": "Concept design · Health", "Sekmeli menü, bugünü vurgulayan çalışma saatleri ve masa rezervasyon formu olan bir mahalle kafesi sitesi.": "A neighbourhood café site with a tabbed menu, opening hours that highlight today, and a table booking form.", "Hizmet, gün ve saat seçilerek alınan online randevu sistemi olan bir erkek kuaförü sitesi. Dolu saatler otomatik kapanır.": "A barbershop site with online booking: pick a service, day and time. Taken slots are disabled automatically.", "Tedaviler, ilk ziyaret adımları, randevu talep formu ve sık sorulan sorular içeren, güven veren bir klinik sitesi.": "A reassuring clinic site with treatments, first-visit steps, an appointment request form and FAQs.", "Canlı gör": "View live", "KLASİK TIRAŞ": "CLASSIC SHAVE", "MODERN KESİM": "MODERN CUT", "Unity ile geliştirdiğim mobil oyunlar: oyun mekaniğinden bölüm tasarımına ve oyun ekonomisine kadar.": "Mobile games I build with Unity, from core mechanics to level design and in-game economy.", "Aynı renkteki balonları parmakla birleştirip patlattığınız bulmaca oyunu. 50 bölümlük harita, her 10 bölümde süreli boss bölümü.": "A puzzle game where you link same-coloured balloons with your finger to pop them. A 50-level map with a timed boss level every 10 levels.", "Yıldız ve hamle sistemi, bomba ve yardımcı eşyalar, altın ekonomisi, günlük ödül ve skor tablosu.": "Stars and move limits, bombs and power-ups, a coin economy, daily rewards and a leaderboard.", "Issız bir Anadolu köyünde geçen, birinci şahıs psikolojik korku oyunu. Silah yok: saklan, kaç, bulmacaları çöz.": "A first-person psychological horror game set in an abandoned Anatolian village. No weapons: hide, run and solve puzzles.", "Saklanma ve kovalamaca mekanikleri, düşman yapay zekâsı, atmosfer odaklı ses tasarımı. Geliştirme aşamasında.": "Hiding and chase mechanics, enemy AI and atmospheric sound design. In development.", "Küçük bir işletme sitesinden tam bir mobil uygulamaya kadar.": "From a small business website to a full mobile app.", "Mobil uygulama": "Mobile apps", "Flutter ile Android ve iOS, Kotlin ile Android uygulamaları. Teslimde derlenmiş APK/AAB ve kaynak kod.": "Android and iOS apps with Flutter, Android apps with Kotlin. Delivered with a built APK/AAB and full source code.", "Web sitesi": "Websites", "Kafe, kuaför, klinik, ajans gibi işletmeler için modern, hızlı ve mobil uyumlu tanıtım siteleri.": "Modern, fast, mobile-friendly sites for cafés, salons, clinics, agencies and other businesses.", "Mobil oyun": "Mobile games", "Unity ile 2D ve 3D mobil oyunlar: bölüm sistemi, animasyon, ses ve oyun ekonomisi.": "2D and 3D mobile games with Unity: levels, animation, sound and in-game economy.", "Bakım ve güncelleme": "Maintenance and updates", "Var olan uygulama veya sitede hata düzeltme, tasarım değişikliği, APK çıkarma.": "Bug fixes, design changes and APK builds for existing apps or sites.", "Tanışma": "Intro call", "İhtiyacınızı dinliyorum, örnek varsa inceliyorum.": "I listen to what you need and review any examples you have.", "Yazılı teklif": "Written quote", "Kapsam, fiyat ve süre baştan netleşiyor.": "Scope, price and timeline are agreed up front.", "Aşamalı geliştirme": "Step-by-step build", "Ara sürümleri görüp yorum yapıyorsunuz.": "You see and comment on each interim version.", "Teslim": "Delivery", "Tüm dosyalar ve kaynak kod sizin.": "All files and source code are yours.", "Sık sorulan sorular": "Frequently asked questions", "Aklınıza takılan başka bir şey varsa e-posta ile sorabilirsiniz.": "Anything else on your mind? Just ask by email.", "Fiyat nasıl belirleniyor?": "How is the price set?", "İşin kapsamına göre. Ne istediğinizi konuştuktan sonra size kalem kalem yazılı bir teklif veriyorum; sonradan sürpriz ücret çıkmıyor.": "By the scope of the work. After we talk, I send an itemised written quote, so there are no surprise costs later.", "Bir proje ne kadar sürer?": "How long does a project take?", "Basit bir tanıtım sitesi genelde birkaç gün sürer. Mobil uygulama ve oyunlarda süre özelliklere bağlı; teklifle birlikte net bir takvim veriyorum.": "A simple business site usually takes a few days. For apps and games it depends on the features; I give a clear timeline with the quote.", "Ödeme nasıl yapılıyor?": "How does payment work?", "Ödeme aşamalara bölünüyor: bir kısmı işe başlarken, kalanı teslimde. Böylece iki taraf da güvende oluyor.": "Payment is split into stages: part at the start, the rest on delivery, so both sides are protected.", "Kaynak kod ve dosyalar bana mı verilecek?": "Will I get the source code and files?", "Evet. Ödeme tamamlandığında projenin tüm dosyaları ve kaynak kodu size teslim ediliyor.": "Yes. Once payment is complete, all project files and source code are handed over to you.", "Projeniz mi var?": "Have a project in mind?", "Web sitesi, mobil uygulama ya da oyun fikrinizi anlatın; size net bir fiyat ve süre ile dönüş yapayım.": "Tell me about your website, app or game idea and I will get back to you with a clear price and timeline.", "Kopyala": "Copy", "Mobil uygulama, oyun ve web geliştirme": "Mobile app, game and web development"};
+  const UI={tr:{c:'Kopyala',ok:'Kopyalandı',no:'Seçip kopyalayın',b:'EN',l:'Switch to English'},en:{c:'Copy',ok:'Copied',no:'Select and copy',b:'TR',l:'Türkçeye geç'}};
+  const nodes=[];
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  while(w.nextNode()){const n=w.currentNode,k=n.nodeValue.replace(/\s+/g,' ').trim();if(EN[k])nodes.push([n,n.nodeValue,n.nodeValue.replace(k,EN[k])])}
+  const btn=document.getElementById('lang'),cp=document.getElementById('kopyala');
+  let lang='tr';
+  const set=l=>{
+    lang=l;
+    document.documentElement.lang=l;
+    for(const [n,tr,en] of nodes)n.nodeValue=l==='en'?en:tr;
+    btn.textContent=UI[l].b;btn.setAttribute('aria-label',UI[l].l);
+    cp.textContent=UI[l].c;
+    try{localStorage.setItem('yunushi-lang',l)}catch(e){}
+  };
+  btn.addEventListener('click',()=>set(lang==='tr'?'en':'tr'));
+  let saved=null;try{saved=localStorage.getItem('yunushi-lang')}catch(e){}
+  if(saved==='en'||location.hash==='#en'||(!saved&&!/^tr/i.test(navigator.language||'tr')))set('en');
+  cp.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('yunushi.apps@gmail.com');cp.textContent=UI[lang].ok}
+    catch(e){cp.textContent=UI[lang].no}
+    setTimeout(()=>{cp.textContent=UI[lang].c},2000);
+  });
+}
+</script>
+</body>
+</html>
